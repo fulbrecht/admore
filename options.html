@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdMore Settings</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>AdMore Settings</h1>
+            <p>Configure your internet addiction breaker.</p>
+        </header>
+
+        <section class="settings-group">
+            <h2>Blocked Websites</h2>
+            <p>Add the domains you want to discourage using (e.g., facebook.com, reddit.com).</p>
+            <div class="input-group">
+                <input type="text" id="new-domain" placeholder="example.com">
+                <button id="add-domain">Add</button>
+            </div>
+            <ul id="domain-list">
+                <!-- Domains will be added here dynamically -->
+            </ul>
+        </section>
+
+        <section class="settings-group">
+            <h2>Intrusiveness Level</h2>
+            <p>Select how annoying the ads should be.</p>
+            <div class="slider-container">
+                <input type="range" id="intrusiveness" min="0" max="3" step="1" value="1">
+                <div class="labels">
+                    <span>Low</span>
+                    <span>Medium</span>
+                    <span>High</span>
+                    <span>Strict Block</span>
+                </div>
+            </div>
+            <p id="level-description">Medium: Occasional popups and banners.</p>
+        </section>
+
+        <section class="settings-group">
+            <h2>Ad Manager (Affiliate Links)</h2>
+            <p>Add multiple ads to rotate them and test which ones perform best.</p>
+
+            <div class="input-group">
+                <label for="ad-type">Ad Type:</label>
+                <select id="ad-type">
+                    <option value="mock">Mock Ads (Default)</option>
+                    <option value="custom">Custom Affiliate Ads</option>
+                </select>
+            </div>
+
+            <div id="config-custom" class="ad-config-section" style="display: none;">
+                <div class="add-new-ad-form">
+                    <h3>Add New Ad</h3>
+                    <div class="input-group">
+                        <label for="new-ad-image">Image URL:</label>
+                        <input type="text" id="new-ad-image" placeholder="https://example.com/banner.jpg">
+                    </div>
+                    <div class="input-group">
+                        <label for="new-ad-dest">Destination URL:</label>
+                        <input type="text" id="new-ad-dest" placeholder="https://example.com/product">
+                    </div>
+                    <button id="add-ad-btn" class="primary-btn">Add Ad</button>
+                </div>
+
+                <div class="ad-list-container">
+                    <h3>Your Ads</h3>
+                    <ul id="ad-list" class="ad-list">
+                        <!-- Ads will be listed here -->
+                    </ul>
+                    <p id="no-ads-msg" style="display:none; color: #666; font-style: italic;">No ads added yet.</p>
+                </div>
+            </div>
+        </section>
+
+        <div id="status-message"></div>
+    </div>
+    <script src="options.js"></script>
+</body>
+
+</html>
